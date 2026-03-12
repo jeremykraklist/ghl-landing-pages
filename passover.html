@@ -1,0 +1,650 @@
+<!-- Passover Prayer Webinar Landing Page
+     Global Celebration x GCSSM — April 7, 2026
+     For GHL Custom Code Element -->
+
+<div id="passover-webinar">
+  <style>
+    #passover-webinar {
+      --bg: #0c0818;
+      --panel: rgba(255,255,255,0.04);
+      --panel-border: rgba(255,255,255,0.08);
+      --text: #f0f0f5;
+      --muted: rgba(255,255,255,0.68);
+      --gold: #d4a44c;
+      --gold-light: #f0d78c;
+      --gold-glow: rgba(212,164,76,0.25);
+      --wine: #8b2252;
+      --wine-glow: rgba(139,34,82,0.20);
+      --purple: #6b3fa0;
+      --purple-light: #9b6dd7;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 900px 500px at 50% 0%, var(--gold-glow), transparent 60%),
+        radial-gradient(ellipse 600px 400px at 80% 30%, var(--wine-glow), transparent 50%),
+        radial-gradient(ellipse 500px 300px at 20% 60%, rgba(107,63,160,0.12), transparent 50%),
+        var(--bg);
+      margin: 0; padding: 0;
+      min-height: 100vh; width: 100vw;
+      box-sizing: border-box;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    #passover-webinar *, #passover-webinar *::before, #passover-webinar *::after {
+      box-sizing: border-box;
+      margin: 0; padding: 0;
+    }
+    #passover-webinar .pw-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+    #passover-webinar .pw-hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    #passover-webinar .pw-badge {
+      display: inline-block;
+      padding: 8px 24px;
+      border: 1px solid var(--gold);
+      border-radius: 50px;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #passover-webinar .pw-hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    #passover-webinar .pw-hero h1 em {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+    #passover-webinar .pw-hero .pw-subtitle {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--gold);
+      margin-bottom: 28px;
+      font-weight: 400;
+    }
+    #passover-webinar .pw-hero .pw-desc {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+    }
+    #passover-webinar .pw-date-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 20px 36px;
+      margin-bottom: 40px;
+    }
+    #passover-webinar .pw-date-item {
+      text-align: center;
+    }
+    #passover-webinar .pw-date-item .pw-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #passover-webinar .pw-date-item .pw-value {
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+    #passover-webinar .pw-date-sep {
+      width: 1px;
+      height: 40px;
+      background: var(--panel-border);
+    }
+
+    /* CTA Button */
+    #passover-webinar .pw-cta {
+      display: inline-block;
+      padding: 18px 48px;
+      background: linear-gradient(135deg, var(--gold) 0%, #c4943c 100%);
+      color: #1a0e00;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: system-ui, -apple-system, sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px var(--gold-glow);
+    }
+    #passover-webinar .pw-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--gold-glow);
+    }
+    #passover-webinar .pw-cta-small {
+      font-size: 0.8rem;
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Divider */
+    #passover-webinar .pw-divider {
+      text-align: center;
+      padding: 20px 0;
+    }
+    #passover-webinar .pw-divider-line {
+      display: inline-block;
+      width: 80px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+      vertical-align: middle;
+      margin: 0 16px;
+    }
+    #passover-webinar .pw-divider-icon {
+      font-size: 1.2rem;
+      vertical-align: middle;
+    }
+
+    /* Scripture Banner */
+    #passover-webinar .pw-scripture {
+      text-align: center;
+      padding: 50px 24px;
+      background: linear-gradient(180deg, rgba(139,34,82,0.08) 0%, transparent 100%);
+    }
+    #passover-webinar .pw-scripture blockquote {
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      font-style: italic;
+      color: var(--gold-light);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    #passover-webinar .pw-scripture cite {
+      display: block;
+      margin-top: 16px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-style: normal;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* What We'll Cover */
+    #passover-webinar .pw-topics h2 {
+      text-align: center;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 400;
+      margin-bottom: 48px;
+      color: var(--text);
+    }
+    #passover-webinar .pw-topics h2 span {
+      color: var(--gold);
+    }
+    #passover-webinar .pw-topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    #passover-webinar .pw-topic-card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.2s;
+    }
+    #passover-webinar .pw-topic-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+    #passover-webinar .pw-topic-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+    #passover-webinar .pw-topic-card h3 {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      font-weight: 600;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #passover-webinar .pw-topic-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* About Section */
+    #passover-webinar .pw-about {
+      text-align: center;
+      background: linear-gradient(180deg, transparent 0%, rgba(107,63,160,0.06) 50%, transparent 100%);
+    }
+    #passover-webinar .pw-about h2 {
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+    #passover-webinar .pw-about p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+    }
+    #passover-webinar .pw-about .pw-ministry-name {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Image Placeholder */
+    #passover-webinar .pw-img-placeholder {
+      width: 100%;
+      max-width: 700px;
+      height: 350px;
+      margin: 0 auto 40px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(139,34,82,0.15) 0%, rgba(107,63,160,0.15) 100%);
+      border: 1px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Form Section */
+    #passover-webinar .pw-form-section {
+      text-align: center;
+      padding: 80px 24px;
+      background:
+        radial-gradient(ellipse 600px 300px at 50% 50%, var(--gold-glow), transparent 60%);
+    }
+    #passover-webinar .pw-form-section h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+    #passover-webinar .pw-form-section .pw-form-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 40px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #passover-webinar .pw-form {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    #passover-webinar .pw-form input {
+      width: 100%;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 1rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #passover-webinar .pw-form input::placeholder {
+      color: rgba(255,255,255,0.35);
+    }
+    #passover-webinar .pw-form input:focus {
+      border-color: var(--gold);
+    }
+    #passover-webinar .pw-form button {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--gold) 0%, #c4943c 100%);
+      color: #1a0e00;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: system-ui, -apple-system, sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px var(--gold-glow);
+      margin-top: 4px;
+    }
+    #passover-webinar .pw-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--gold-glow);
+    }
+    #passover-webinar .pw-form-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Who This Is For */
+    #passover-webinar .pw-audience {
+      text-align: center;
+    }
+    #passover-webinar .pw-audience h2 {
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      font-weight: 400;
+      margin-bottom: 32px;
+    }
+    #passover-webinar .pw-audience-list {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    #passover-webinar .pw-audience-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #passover-webinar .pw-audience-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: rgba(212,164,76,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+    #passover-webinar .pw-audience-item p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    #passover-webinar .pw-footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--panel-border);
+    }
+    #passover-webinar .pw-footer p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #passover-webinar .pw-footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* Success state */
+    #passover-webinar .pw-success {
+      display: none;
+      text-align: center;
+      padding: 40px;
+    }
+    #passover-webinar .pw-success.active {
+      display: block;
+    }
+    #passover-webinar .pw-success h3 {
+      font-size: 1.5rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+    #passover-webinar .pw-success p {
+      color: var(--muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    @media (max-width: 600px) {
+      #passover-webinar .pw-date-card {
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px 28px;
+      }
+      #passover-webinar .pw-date-sep {
+        width: 60px;
+        height: 1px;
+      }
+      #passover-webinar .pw-topic-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <!-- HERO -->
+  <section class="pw-hero">
+    <div class="pw-badge">✦ Live Prayer Webinar ✦</div>
+    <h1>The Power of <em>Passover</em></h1>
+    <p class="pw-subtitle">Entering Into Jesus' Atonement, Forgiveness &amp; Protection</p>
+    <p class="pw-desc">
+      Join us for a powerful time of prayer and declaration as we step into the 
+      reality of Christ's finished work — His blood that covers, cleanses, and 
+      sets free. Come expecting to encounter His presence.
+    </p>
+
+    <div class="pw-date-card">
+      <div class="pw-date-item">
+        <div class="pw-label">Date</div>
+        <div class="pw-value">April 7, 2026</div>
+      </div>
+      <div class="pw-date-sep"></div>
+      <div class="pw-date-item">
+        <div class="pw-label">Time</div>
+        <div class="pw-value">12:00 PM Noon</div>
+      </div>
+      <div class="pw-date-sep"></div>
+      <div class="pw-date-item">
+        <div class="pw-label">Format</div>
+        <div class="pw-value">Free Online</div>
+      </div>
+    </div>
+
+    <br>
+    <a href="#register" class="pw-cta">Reserve Your Seat</a>
+    <span class="pw-cta-small">Free Event · Online via Zoom · Open to All</span>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="pw-divider">
+    <span class="pw-divider-line"></span>
+    <span class="pw-divider-icon">✝</span>
+    <span class="pw-divider-line"></span>
+  </div>
+
+  <!-- SCRIPTURE -->
+  <section class="pw-scripture">
+    <blockquote>
+      "For Christ, our Passover lamb, has been sacrificed. Therefore let us 
+      keep the Festival, not with the old bread leavened with malice and wickedness, 
+      but with the unleavened bread of sincerity and truth."
+    </blockquote>
+    <cite>— 1 Corinthians 5:7-8</cite>
+  </section>
+
+  <!-- PLACEHOLDER IMAGE -->
+  <div class="pw-section">
+    <div class="pw-img-placeholder" id="pw-hero-img">
+      🖼️ Passover Webinar Hero Image — placeholder for generated graphic
+    </div>
+  </div>
+
+  <!-- WHAT WE'LL COVER -->
+  <section class="pw-section pw-topics">
+    <h2>What We'll <span>Pray Into</span> Together</h2>
+    <div class="pw-topic-grid">
+      <div class="pw-topic-card">
+        <div class="pw-topic-icon">🩸</div>
+        <h3>The Blood of the Lamb</h3>
+        <p>Declaring the power of Jesus' atoning sacrifice — the blood that speaks 
+        a better word. Stepping into the covering that sets believers free from sin, 
+        shame, and condemnation.</p>
+      </div>
+      <div class="pw-topic-card">
+        <div class="pw-topic-icon">🕊️</div>
+        <h3>Forgiveness &amp; Freedom</h3>
+        <p>Receiving the fullness of Christ's forgiveness and releasing others 
+        in His grace. Breaking free from every chain as we walk in the liberty 
+        of the Cross.</p>
+      </div>
+      <div class="pw-topic-card">
+        <div class="pw-topic-icon">🛡️</div>
+        <h3>Divine Protection</h3>
+        <p>Just as the Passover blood marked the doorposts of Israel, we will 
+        declare God's covering of protection over our families, homes, 
+        ministries, and nations.</p>
+      </div>
+      <div class="pw-topic-card">
+        <div class="pw-topic-icon">🔥</div>
+        <h3>Holy Spirit Encounter</h3>
+        <p>This is not just teaching — it's an encounter. Come ready to be 
+        filled with fresh fire, joy, and the tangible presence of the 
+        Holy Spirit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <div class="pw-divider">
+    <span class="pw-divider-line"></span>
+    <span class="pw-divider-icon">✦</span>
+    <span class="pw-divider-line"></span>
+  </div>
+
+  <!-- WHO THIS IS FOR -->
+  <section class="pw-section pw-audience">
+    <h2>This Webinar Is For You If…</h2>
+    <div class="pw-audience-list">
+      <div class="pw-audience-item">
+        <div class="pw-audience-icon">✦</div>
+        <p>You want to go deeper in understanding the prophetic significance of Passover and Christ's finished work</p>
+      </div>
+      <div class="pw-audience-item">
+        <div class="pw-audience-icon">✦</div>
+        <p>You're ready for a fresh encounter with God's presence and power in prayer</p>
+      </div>
+      <div class="pw-audience-item">
+        <div class="pw-audience-icon">✦</div>
+        <p>You desire freedom from guilt, unforgiveness, or spiritual heaviness</p>
+      </div>
+      <div class="pw-audience-item">
+        <div class="pw-audience-icon">✦</div>
+        <p>You want to declare divine protection over your family and everything God has entrusted to you</p>
+      </div>
+      <div class="pw-audience-item">
+        <div class="pw-audience-icon">✦</div>
+        <p>You believe God is calling you into a season of breakthrough and you want to step into it with faith</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT GLOBAL CELEBRATION -->
+  <section class="pw-section pw-about">
+    <h2>Hosted by <span class="pw-ministry-name">Global Celebration</span></h2>
+    <p>
+      For over three decades, Georgian and Winnie Banov — known as the 
+      "Joy Apostles" — have carried a message of Christ's finished work, freedom, 
+      and supernatural joy to the nations. Through Global Celebration, they lead 
+      revival meetings, missions crusades, and their 
+      <span class="pw-ministry-name">School of Supernatural Ministry (GCSSM)</span>.
+    </p>
+    <p>
+      Their heart is to see believers encounter the love of Jesus in a way that 
+      transforms everything — releasing cultures of Heaven on Earth.
+    </p>
+  </section>
+
+  <!-- SCRIPTURE 2 -->
+  <section class="pw-scripture">
+    <blockquote>
+      "When I see the blood, I will pass over you. No destructive plague will 
+      touch you when I strike Egypt."
+    </blockquote>
+    <cite>— Exodus 12:13</cite>
+  </section>
+
+  <!-- REGISTRATION FORM -->
+  <section class="pw-form-section" id="register">
+    <h2>Save Your Seat</h2>
+    <p class="pw-form-sub">April 7, 2026 · 12:00 PM Noon · Free Online Event</p>
+
+    <div class="pw-form" id="pw-reg-form">
+      <input type="text" name="first_name" placeholder="First Name" required>
+      <input type="text" name="last_name" placeholder="Last Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <button type="button" onclick="submitPassoverForm()">Reserve My Seat →</button>
+      <p class="pw-form-note">🔒 Your information is safe. We'll send you the Zoom link before the event.</p>
+    </div>
+
+    <div class="pw-success" id="pw-success">
+      <h3>🕊️ You're Registered!</h3>
+      <p>Check your email for the Zoom link. We can't wait to pray with you on April 7th.</p>
+      <p style="margin-top: 16px; color: var(--gold);">Come expecting — God has something powerful for you.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="pw-footer">
+    <p>
+      <a href="https://www.globalcelebration.com" target="_blank">Global Celebration</a> · 
+      <a href="https://www.gcssm.org" target="_blank">GCSSM</a>
+    </p>
+    <p style="margin-top: 8px;">Releasing the Culture of Heaven on Earth</p>
+  </footer>
+</div>
+
+<script>
+function submitPassoverForm() {
+  var form = document.getElementById('pw-reg-form');
+  var inputs = form.querySelectorAll('input');
+  var data = {};
+  var valid = true;
+  inputs.forEach(function(inp) {
+    if (inp.required && !inp.value.trim()) {
+      inp.style.borderColor = '#ef4444';
+      valid = false;
+    } else {
+      inp.style.borderColor = '';
+      data[inp.name] = inp.value.trim();
+    }
+  });
+  if (!valid) return;
+
+  // POST to GHL Inbound Webhook (replace URL when workflow is created)
+  var webhookUrl = 'INBOUND_WEBHOOK_URL';
+  if (webhookUrl !== 'INBOUND_WEBHOOK_URL') {
+    fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).catch(function() {});
+  }
+
+  form.style.display = 'none';
+  document.getElementById('pw-success').classList.add('active');
+}
+
+// Listen for GHL hydration
+document.addEventListener('hydrationDone', function() {
+  console.log('Passover webinar page hydrated');
+});
+</script>
+</div>

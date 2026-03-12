@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/dreambuilders.html" },
+    { "source": "/dreambuilders", "destination": "/dreambuilders.html" },
+    { "source": "/passover", "destination": "/passover.html" }
+  ]
+}
